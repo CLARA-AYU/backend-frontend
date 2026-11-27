@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — JuraganTani</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      Dashboard Admin JuraganTani
+      <span class="role-pill">CRUD Access</span>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-link">Lihat Halaman User</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2 id="form-title">1. Tambah Data Tanaman Baru (POST)</h2>
+      <form id="tanaman-form" class="row">
+        <input type="hidden" id="edit-tanaman-id" value="">
+        <select id="lahan_id" required>
+          <option value="">-- Pilih Lokasi Lahan --</option>
+        </select>
+        <input type="text" id="nama_tanaman" placeholder="Nama Tanaman" required>
+        <input type="text" id="jenis" placeholder="Jenis Tanaman" required>
+        <input type="number" id="jumlah_pohon" placeholder="Jumlah Pohon" min="1" required>
+        <button type="submit" id="btn-submit-form">Simpan Data (POST)</button>
+        <button type="button" id="btn-cancel-edit" class="btn-secondary hidden">Batal Edit</button>
+      </form>
+      <small id="feedback-msg" class="feedback"></small>
+    </section>
+
+   
+    <section class="card">
+      <h2>2. Kelola Data Tanaman (Read, Update, Delete)</h2>
+      <div class="row" style="margin-bottom: 14px;">
+        <select id="filter-lahan">
+          <option value="">Semua Lokasi Lahan</option>
+        </select>
+        <input type="text" id="search-input" placeholder="Cari nama tanaman, jenis, atau lokasi lahan..." style="flex: 1;">
+        <button id="btn-search" type="button">Cari (GET)</button>
+        <button id="btn-reset" type="button" class="btn-secondary">Reset</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Tanaman</th>
+              <th>Jenis</th>
+              <th>Lokasi Lahan</th>
+              <th>Jumlah Pohon</th>
+              <th>Aksi CRUD</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tanaman-tbody">
+            <tr><td colspan="6">Memuat data dari server Flask...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar">
+        <span id="pagination-info">Halaman 1 dari 1 (Total: 0 item)</span>
+        <div class="row">
+          <button id="btn-prev" type="button" disabled>&laquo; Sebelumnya</button>
+          <button id="btn-next" type="button" disabled>Berikutnya &raquo;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/admin_main.js"></script>
+</body>
+</html>
